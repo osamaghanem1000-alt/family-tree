@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 20% 12%;
+    --foreground: 36 25% 85%;
+
+    --card: 37 18% 22%;
+    --card-foreground: 36 25% 85%;
+
+    --popover: 37 18% 24%;
+    --popover-foreground: 36 25% 85%;
+
+    --primary: 207 20% 58%;
+    --primary-foreground: 30 20% 10%;
+
+    --secondary: 37 18% 28%;
+    --secondary-foreground: 36 20% 75%;
+
+    --muted: 37 15% 25%;
+    --muted-foreground: 36 8% 60%;
+
+    --accent: 25 35% 42%;
+    --accent-foreground: 36 25% 90%;
+
+    --destructive: 0 55% 50%;
+    --destructive-foreground: 36 25% 95%;
+
+    --border: 37 12% 30%;
+    --input: 37 15% 26%;
+    --ring: 207 20% 58%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 37 20% 18%;
+    --sidebar-foreground: 36 20% 80%;
+    --sidebar-primary: 207 20% 58%;
+    --sidebar-primary-foreground: 30 20% 10%;
+    --sidebar-accent: 37 18% 24%;
+    --sidebar-accent-foreground: 36 20% 80%;
+    --sidebar-border: 37 12% 28%;
+    --sidebar-ring: 207 20% 58%;
+
+    /* Desert generation colors */
+    --gen-0: 207 20% 58%;
+    --gen-1: 152 22% 52%;
+    --gen-2: 43 50% 56%;
+    --gen-3: 25 48% 48%;
+    --gen-4: 25 30% 42%;
+    --gen-5: 207 5% 68%;
+    --gen-6: 207 28% 60%;
+    --gen-7: 40 30% 69%;
+    --gen-8: 25 30% 47%;
+    --gen-9: 152 12% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cairo', sans-serif;
+    direction: rtl;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
+
+/* Tree node styles */
+.tree-node-alive {
+  opacity: 1;
+}
+.tree-node-deceased {
+  opacity: 1;
+}
+.tree-node-unknown {
+  stroke-dasharray: 5 3;
+}
+.tree-node-highlight {
+  filter: drop-shadow(0 0 8px hsl(var(--primary)));
+}
+
+@keyframes glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 4px #8096a7) url(#node-shadow); }
+  50% { filter: drop-shadow(0 0 18px #8096a7) drop-shadow(0 0 8px #8096a7) url(#node-shadow); }
+}
+.node-glow-pulse {
+  animation: glow-pulse 0.75s ease-in-out 4;
+  stroke: #8096a7 !important;
+  stroke-width: 3 !important;
+}
+.tree-link {
+  fill: none;
+  stroke: #a7aeb1;
+  stroke-opacity: 0.4;
+  stroke-width: 1.5;
+}
+.junction-dot {
+  fill: #a7aeb1;
+  fill-opacity: 0.6;
+}
+
+/* Generation highlight band pulse */
+.gen-highlight-band {
+  opacity: 0.1;
+  animation: gen-band-pulse 1.5s ease-in-out infinite;
+}
+@keyframes gen-band-pulse {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.25; }
+}
